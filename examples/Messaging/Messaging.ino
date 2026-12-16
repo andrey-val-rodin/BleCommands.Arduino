@@ -2,8 +2,8 @@
   Messaging Example - Demonstrating messages sent to the client
  
   Commands:
-    START  -> Starts messaging, returns "OK" if messaging is not in progress; "ERR"otherwise
-    STOP   -> Stops messaging, returns "OK" if messaging is in progress; "ERR"otherwise
+    START  -> Starts messaging, returns "OK" if messaging is not in progress; "ERR" otherwise
+    STOP   -> Stops messaging, returns "OK" if messaging is in progress; "ERR" otherwise
 
   See corresponded .NET sample: https://github.com/andrey-val-rodin/BleCommands/tree/main/Source/Samples/Wpf
 */
@@ -21,6 +21,9 @@ void stopMessaging() {
 }
 
 void setup() {
+  Serial.begin(9600);
+  while (!Serial);
+
   server
     .onCommand("START", [](const String& cmd, const String& args) -> String {
         if (progress) {
